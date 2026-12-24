@@ -1,3 +1,4 @@
+azure_subscription_id = "00000000-0000-0000-0000-000000000000"
 azure_location = "eastus"
 azure_resource_group_name = "replace-me"
 azure_subnet_id = "replace-me"
