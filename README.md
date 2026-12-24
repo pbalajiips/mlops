@@ -47,4 +47,4 @@ Use the standard provider authentication mechanisms:
 - GCP: Application Default Credentials or `GOOGLE_CREDENTIALS`.
 - AWS: configured AWS profile/environment credentials.
 
-###Never commit `terraform.tfvars`, cloud credentials, kubeconfig files, or Terraform state.
+Never commit `terraform.tfvars`, cloud credentials, kubeconfig files, or Terraform state.
