@@ -1,0 +1,12 @@
+azure_location = "eastus"
+azure_resource_group_name = "replace-me"
+azure_subnet_id = "replace-me"
+gcp_project_id = "replace-me"
+gcp_region = "us-central1"
+gcp_location = "us-central1-a"
+gcp_network = "replace-me"
+gcp_subnetwork = "replace-me"
+aws_region = "us-east-1"
+aws_subnet_ids = ["replace-me", "replace-me"]
+eks_cluster_role_arn = "arn:aws:iam::123456789012:role/replace-me"
+eks_node_role_arn = "arn:aws:iam::123456789012:role/replace-me"

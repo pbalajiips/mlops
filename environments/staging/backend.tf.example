@@ -1,0 +1,7 @@
+terraform {
+  # backend "s3" {
+  #   bucket = "replace-with-your-tf-state-bucket"
+  #   key    = "mlops/staging/terraform.tfstate"
+  #   region = "us-east-1"
+  # }
+}

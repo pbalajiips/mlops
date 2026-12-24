@@ -1,0 +1,8 @@
+terraform {
+  # Configure a separate remote state key for every environment.
+  # backend "s3" {
+  #   bucket = "replace-with-your-tf-state-bucket"
+  #   key    = "mlops/dev/terraform.tfstate"
+  #   region = "us-east-1"
+  # }
+}
