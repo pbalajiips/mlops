@@ -1,0 +1,7 @@
+---
+tenant_default_limits:
+  cpu: 500m
+  memory: 512Mi
+tenant_default_requests:
+  cpu: 100m
+  memory: 128Mi

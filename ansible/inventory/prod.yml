@@ -1,0 +1,18 @@
+---
+all:
+  vars:
+    ansible_connection: local
+    ansible_python_interpreter: "{{ ansible_playbook_python }}"
+    env_name: prod
+  children:
+    clusters:
+      hosts:
+        prod-aks:
+          cloud: aks
+          kube_context: mlops-prod-aks
+        prod-gke:
+          cloud: gke
+          kube_context: mlops-prod-gke
+        prod-eks:
+          cloud: eks
+          kube_context: mlops-prod-eks
