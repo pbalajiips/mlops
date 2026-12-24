@@ -4,7 +4,7 @@ variable "subnet_ids" { type = list(string) }
 variable "role_arn" { type = string }
 variable "kubernetes_version" {
   type    = string
-  default = "1.30"
+  default = "1.36"
 }
 variable "node_role_arn" { type = string }
 variable "instance_types" {

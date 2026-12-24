@@ -1,3 +1,4 @@
+variable "azure_subscription_id" { type = string }
 variable "azure_location" { type = string }
 variable "azure_resource_group_name" { type = string }
 variable "azure_subnet_id" { type = string }
@@ -14,7 +15,11 @@ variable "aws_profile" {
 variable "aws_subnet_ids" { type = list(string) }
 variable "eks_cluster_role_arn" { type = string }
 variable "eks_node_role_arn" { type = string }
-variable "node_machine_type" {
+variable "gke_machine_type" {
+  type    = string
+  default = "e2-standard-4"
+}
+variable "eks_instance_type" {
   type    = string
   default = "m6i.large"
 }
