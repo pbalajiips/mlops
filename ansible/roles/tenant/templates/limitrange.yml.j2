@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: tenant-defaults
+  namespace: {{ tenant.name }}
+spec:
+  limits:
+    - type: Container
+      default: {{ tenant_default_limits | to_json }}
+      defaultRequest: {{ tenant_default_requests | to_json }}

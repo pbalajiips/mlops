@@ -1,0 +1,24 @@
+name: Ansible
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ansible
+    steps:
+      - uses: actions/checkout@v7
+      - run: pipx install ansible-core
+      - run: pipx inject ansible-core kubernetes
+      - run: ansible-galaxy collection install -r requirements.yml
+      - run: |
+          for env in dev staging prod; do
+            ansible-playbook -i "inventory/$env.yml" playbooks/tenants.yml --syntax-check
+          done

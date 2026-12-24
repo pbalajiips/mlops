@@ -1,0 +1,19 @@
+---
+- name: Configure tenants on each cluster
+  hosts: clusters
+  gather_facts: false
+  tasks:
+    - name: Create the shared tenant developer role
+      kubernetes.core.k8s:
+        context: "{{ kube_context }}"
+        state: present
+        apply: true
+        template: ../roles/tenant/templates/clusterrole.yml.j2
+
+    - name: Configure each tenant
+      ansible.builtin.include_role:
+        name: tenant
+      loop: "{{ tenants }}"
+      loop_control:
+        loop_var: tenant
+        label: "{{ tenant.name }}"

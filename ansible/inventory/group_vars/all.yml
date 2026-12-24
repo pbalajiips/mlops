@@ -1,0 +1,15 @@
+---
+# One definition per tenant, applied to every cluster in the inventory.
+tenants:
+  - name: team-a
+    # Identity provider group, in the form each cloud expects.
+    groups:
+      aks: "00000000-0000-0000-0000-000000000000" # Entra ID group object ID
+      gke: "team-a@example.com" # Google group
+      eks: "team-a" # Kubernetes group set on the EKS access entry
+    quota:
+      requests.cpu: "8"
+      requests.memory: 32Gi
+      limits.cpu: "16"
+      limits.memory: 64Gi
+      pods: "50"

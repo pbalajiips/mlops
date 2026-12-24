@@ -1,0 +1,18 @@
+---
+all:
+  vars:
+    ansible_connection: local
+    ansible_python_interpreter: "{{ ansible_playbook_python }}"
+    env_name: staging
+  children:
+    clusters:
+      hosts:
+        staging-aks:
+          cloud: aks
+          kube_context: mlops-staging-aks
+        staging-gke:
+          cloud: gke
+          kube_context: mlops-staging-gke
+        staging-eks:
+          cloud: eks
+          kube_context: mlops-staging-eks

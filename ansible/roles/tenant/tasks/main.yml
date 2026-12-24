@@ -1,0 +1,21 @@
+---
+- name: Check the tenant definition
+  ansible.builtin.assert:
+    that:
+      - tenant.name is match('^[a-z0-9]([-a-z0-9]*[a-z0-9])?$')
+      - tenant.groups[cloud] | length > 0
+      - tenant.quota | length > 0
+    quiet: true
+
+- name: Apply the tenant resources
+  kubernetes.core.k8s:
+    context: "{{ kube_context }}"
+    state: present
+    apply: true
+    template: "{{ item }}.yml.j2"
+  loop:
+    - namespace
+    - quota
+    - limitrange
+    - networkpolicy
+    - rolebinding
