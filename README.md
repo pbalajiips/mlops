@@ -48,3 +48,7 @@ Use the standard provider authentication mechanisms:
 - AWS: configured AWS profile/environment credentials.
 
 Never commit `terraform.tfvars`, cloud credentials, kubeconfig files, or Terraform state.
+
+Run `terraform plan` and review the output before every `terraform apply`.
+
+CI checks formatting and validates all three environments on every push and pull request.
